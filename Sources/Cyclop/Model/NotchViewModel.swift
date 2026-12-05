@@ -4,7 +4,7 @@ import Combine
 @MainActor
 final class NotchViewModel: ObservableObject {
     enum Tab: String, CaseIterable, Identifiable {
-        case media, shelf, clipboard, snippets, calendar, translate, currency, notes, teleprompter, settings
+        case media, shelf, clipboard, snippets, calendar, translate, currency, notes, teleprompter, sleep, settings
         var id: String { rawValue }
 
         var symbol: String {
@@ -18,6 +18,7 @@ final class NotchViewModel: ObservableObject {
             case .currency: return "dollarsign.circle"
             case .notes: return "note.text"
             case .teleprompter: return "text.viewfinder"
+            case .sleep: return "moon.zzz"
             case .settings: return "gearshape.fill"
             }
         }
@@ -33,6 +34,7 @@ final class NotchViewModel: ObservableObject {
             case .currency: return localized("Currency")
             case .notes: return localized("Notes")
             case .teleprompter: return localized("Teleprompter")
+            case .sleep: return localized("Sleep")
             case .settings: return localized("Settings")
             }
         }
@@ -71,7 +73,7 @@ final class NotchViewModel: ObservableObject {
         /// calendar, so it sits last, furthest from the tabs people actually
         /// rest on.
         static let leftRail: [Tab] = [.media, .shelf, .clipboard, .snippets, .calendar, .translate]
-        static let rightRail: [Tab] = [.notes, .currency, .teleprompter, .settings]
+        static let rightRail: [Tab] = [.notes, .currency, .teleprompter, .sleep, .settings]
     }
 
     /// What every screen's panel adds up to, kept by `NotchController`: this
@@ -149,7 +151,7 @@ final class NotchViewModel: ObservableObject {
             screenshotFolder.resumeIfEnabled()
         case .currency:
             currencies.start()
-        case .snippets, .translate, .notes, .teleprompter, .settings:
+        case .snippets, .translate, .notes, .teleprompter, .sleep, .settings:
             break
         }
     }
@@ -161,7 +163,7 @@ final class NotchViewModel: ObservableObject {
         case .calendar: calendar.stop()
         case .shelf: screenshotFolder.stop()
         case .currency: currencies.stop()
-        case .snippets, .translate, .notes, .teleprompter, .settings: break
+        case .snippets, .translate, .notes, .teleprompter, .sleep, .settings: break
         }
     }
 
@@ -206,6 +208,9 @@ final class NotchViewModel: ObservableObject {
             // Rates update on a timer already; opening the tab asks once more
             // so a stale cache from the last few hours does not sit there.
             if tab == .currency { currencies.refreshIfNeeded() }
+            // Opening the sleep tab re-reads the system: the switch may have
+            // been flipped from the Terminal since the app last looked.
+            if tab == .sleep { sleepStore.refresh() }
             // Leaving the notes sweeps out the blank ones — they cost one
             // hover to recreate, and a trail of empty cards is the clutter a
             // scratchpad exists to avoid.
@@ -240,6 +245,9 @@ final class NotchViewModel: ObservableObject {
     let snippets: SnippetStore
     let notes: NoteStore
     let teleprompter: TeleprompterStore
+    /// The sleep switch reads and writes `pmset`, so its state is whatever the
+    /// system reports — never a cached copy.
+    let sleepStore: SleepStore
     /// Shared by every pane that shows something worth not showing.
     let privacy = PrivacyMode()
 
@@ -256,6 +264,7 @@ final class NotchViewModel: ObservableObject {
         self.snippets = SnippetStore()
         self.notes = NoteStore()
         self.teleprompter = TeleprompterStore()
+        self.sleepStore = SleepStore()
 
         // The panel header reads through to the stores — counters, the source
         // name, the equalizer. Nested ObservableObjects do not propagate on

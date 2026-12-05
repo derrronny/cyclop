@@ -121,3 +121,11 @@
 "Paste the script here" = "Вставьте сюда сценарий";
 "Ready" = "Готово";
 "Done" = "Готово";
+
+/* Вкладка «Сон» */
+"Sleep" = "Сон";
+"Staying Awake" = "Не спит";
+"Password Needed" = "Нужен пароль";
+"The Mac sleeps when the lid closes.\nTap to keep it awake" = "Макбук засыпает при закрытии крышки.\nНажмите, чтобы не засыпал";
+"The lid can close — the Mac stays awake and\nreachable. Not in a bag on battery: it can overheat" = "Крышку можно закрывать — макбук не уснёт и останется\nв сети. Не в рюкзаке на батарее: может перегреться";
+"One-time in Terminal:\nsudo ~/development/notch-sleep-toggle/install-sudo.sh" = "Один раз в Терминале:\nsudo ~/development/notch-sleep-toggle/install-sudo.sh";

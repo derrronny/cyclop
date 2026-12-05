@@ -132,6 +132,8 @@ struct NotchContentView: View {
             NotesCounter(notes: vm.notes)
         case .teleprompter:
             EmptyView()
+        case .sleep:
+            SleepIndicator(store: vm.sleepStore)
         case .settings:
             EmptyView()
         }
@@ -201,6 +203,8 @@ struct NotchContentView: View {
             NotesPane(notes: vm.notes, privacy: vm.privacy, wantsKeyboard: $panel.wantsKeyboard)
         case .teleprompter:
             TeleprompterPane(prompter: vm.teleprompter, wantsKeyboard: $panel.wantsKeyboard)
+        case .sleep:
+            SleepPane(store: vm.sleepStore)
         case .settings:
             SettingsPane(vm: vm, shelf: vm.shelf, screenshots: vm.screenshotFolder)
         }
@@ -309,5 +313,20 @@ private struct Rail: View {
     private func fill(for tab: NotchViewModel.Tab) -> Color {
         if vm.tab == tab { return Theme.surfaceHover }
         return hovered == tab ? Theme.surface : .clear
+    }
+}
+
+/// Same reason as `NotesCounter`: the sleep store flips outside the view
+/// model's forwarding (its pane observes it directly), so the header badge
+/// watches the store itself.
+private struct SleepIndicator: View {
+    @ObservedObject var store: SleepStore
+
+    var body: some View {
+        if store.isPreventingSleep {
+            Image(systemName: "moon.zzz.fill")
+                .font(.system(size: 10, weight: .medium))
+                .foregroundStyle(Theme.tertiary)
+        }
     }
 }

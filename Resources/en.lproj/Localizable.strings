@@ -122,3 +122,14 @@
 "Paste the script here" = "Paste the script here";
 "Ready" = "Ready";
 "Done" = "Done";
+/* Cyclop — English. The keys are the English text itself, so this table is a
+   formality: it exists so the bundle declares English as a localisation, and so
+   a phrase can be reworded here without touching the code. */
+
+/* Sleep tab */
+"Sleep" = "Sleep";
+"Staying Awake" = "Staying Awake";
+"Password Needed" = "Password Needed";
+"The Mac sleeps when the lid closes.\nTap to keep it awake" = "The Mac sleeps when the lid closes.\nTap to keep it awake";
+"The lid can close — the Mac stays awake and\nreachable. Not in a bag on battery: it can overheat" = "The lid can close — the Mac stays awake and\nreachable. Not in a bag on battery: it can overheat";
+"One-time in Terminal:\nsudo ~/development/notch-sleep-toggle/install-sudo.sh" = "One-time in Terminal:\nsudo ~/development/notch-sleep-toggle/install-sudo.sh";
