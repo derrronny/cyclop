@@ -128,4 +128,6 @@
 "Password Needed" = "Нужен пароль";
 "The Mac sleeps when the lid closes.\nTap to keep it awake" = "Макбук засыпает при закрытии крышки.\nНажмите, чтобы не засыпал";
 "The lid can close — the Mac stays awake and\nreachable. Not in a bag on battery: it can overheat" = "Крышку можно закрывать — макбук не уснёт и останется\nв сети. Не в рюкзаке на батарее: может перегреться";
-"One-time in Terminal:\nsudo ~/development/notch-sleep-toggle/install-sudo.sh" = "Один раз в Терминале:\nsudo ~/development/notch-sleep-toggle/install-sudo.sh";
+"Waiting for Password" = "Ждём пароль";
+"The switch needs one password entry.\nTap again and confirm in the macOS window" = "Переключателю нужен пароль.\nНажмите ещё раз и подтвердите в окне macOS";
+"Confirm the permission in the macOS window —\nasked once, for this switch only" = "Подтвердите разрешение в окне macOS —\nспросят один раз и только для этого переключателя";

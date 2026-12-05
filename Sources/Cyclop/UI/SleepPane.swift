@@ -43,7 +43,8 @@ struct SleepPane: View {
         switch store.status {
         case .off: return "moon.zzz"
         case .on: return "moon.zzz.fill"
-        case .needsSudo: return "lock.fill"
+        case .needsPassword: return "lock.fill"
+        case .askingPassword: return "lock.rotation"
         }
     }
 
@@ -51,7 +52,8 @@ struct SleepPane: View {
         switch store.status {
         case .off: return localized("Sleep")
         case .on: return localized("Staying Awake")
-        case .needsSudo: return localized("Password Needed")
+        case .needsPassword: return localized("Password Needed")
+        case .askingPassword: return localized("Waiting for Password")
         }
     }
 
@@ -61,8 +63,10 @@ struct SleepPane: View {
             return localized("The Mac sleeps when the lid closes.\nTap to keep it awake")
         case .on:
             return localized("The lid can close — the Mac stays awake and\nreachable. Not in a bag on battery: it can overheat")
-        case .needsSudo:
-            return localized("One-time in Terminal:\nsudo ~/development/notch-sleep-toggle/install-sudo.sh")
+        case .needsPassword:
+            return localized("The switch needs one password entry.\nTap again and confirm in the macOS window")
+        case .askingPassword:
+            return localized("Confirm the permission in the macOS window —\nasked once, for this switch only")
         }
     }
 }

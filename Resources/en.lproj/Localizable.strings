@@ -132,4 +132,6 @@
 "Password Needed" = "Password Needed";
 "The Mac sleeps when the lid closes.\nTap to keep it awake" = "The Mac sleeps when the lid closes.\nTap to keep it awake";
 "The lid can close — the Mac stays awake and\nreachable. Not in a bag on battery: it can overheat" = "The lid can close — the Mac stays awake and\nreachable. Not in a bag on battery: it can overheat";
-"One-time in Terminal:\nsudo ~/development/notch-sleep-toggle/install-sudo.sh" = "One-time in Terminal:\nsudo ~/development/notch-sleep-toggle/install-sudo.sh";
+"Waiting for Password" = "Waiting for Password";
+"The switch needs one password entry.\nTap again and confirm in the macOS window" = "The switch needs one password entry.\nTap again and confirm in the macOS window";
+"Confirm the permission in the macOS window —\nasked once, for this switch only" = "Confirm the permission in the macOS window —\nasked once, for this switch only";
